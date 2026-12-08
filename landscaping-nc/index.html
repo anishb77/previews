@@ -61,14 +61,41 @@ h2{font-size:clamp(30px,4vw,44px);margin:0 0 34px;line-height:1.1}
 .facts{display:grid;gap:18px}.facts div{border-top:1px solid rgba(127,127,127,.35);padding-top:12px}
 .facts b{display:block;font-size:13px;opacity:.7;font-weight:600;margin-bottom:2px}
 footer{background:var(--bg);color:var(--fg);opacity:.95;font-size:14px;padding:22px 0 96px;border-top:1px solid rgba(127,127,127,.2)}
-.callbar{display:none}
+.callbar,.m-fab,.m-strip,.m-pill{display:none}
+.svc-check{display:grid;grid-template-columns:1fr 1fr;gap:6px 40px}
+.chk{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid rgba(0,0,0,.1)}
+.tick{flex:none;width:30px;height:30px;border-radius:50%;background:var(--p);color:var(--pi);display:grid;place-items:center;font-weight:800}
+.chk h3{margin:0 0 4px;font-size:19px}.chk p{margin:0;opacity:.75}
+.rev-stack{display:grid;gap:34px;max-width:860px}
+.big-rev{margin:0;padding-left:24px;border-left:4px solid var(--p)}
+.big-rev:nth-child(even){margin-left:auto;text-align:right;border-left:0;border-right:4px solid var(--p);padding:0 24px 0 0}
+.big-rev blockquote{margin:6px 0 8px;font-family:'Libre Franklin',serif;font-size:clamp(22px,3vw,32px);line-height:1.25}
+.big-rev figcaption{opacity:.65;font-size:14px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+.steps li{position:relative;padding-top:8px}
+.sn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--p);color:var(--pi);font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:20px;margin-bottom:14px}
+.steps h3{margin:0 0 6px;font-size:21px}.steps p{margin:0;opacity:.75}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start;border-top:4px solid var(--p);padding-top:34px}.about h2{margin:0}
+.about .mono{aspect-ratio:1;max-width:300px;border-radius:24px;background:var(--bg);color:var(--p);display:grid;place-items:center;font-family:'Libre Franklin',serif;font-size:120px;font-weight:800;background-image:repeating-linear-gradient(100deg, rgba(255,255,255,.05) 0 60px, rgba(0,0,0,.05) 60px 120px)}
+.about p{font-size:19px;line-height:1.7;opacity:.85;margin:0}
+.stats{background:var(--soft)}.stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+.stats b{display:block;font-family:'Libre Franklin',sans-serif;font-size:clamp(34px,5vw,52px);color:var(--p);line-height:1.1}
+.stats span{opacity:.75}
+section.stats{padding:44px 0}
 @media (max-width:820px){
  .grid2{grid-template-columns:1fr;gap:30px}.top nav a:not(.call){display:none}
  .band .why{grid-template-columns:1fr}.band .why li{padding:14px 0}
  .svc-list li{grid-template-columns:56px 1fr}
  section.block{padding:60px 0}.band{padding-top:56px}.split,.editorial{padding:52px 0}
+ .svc-check,.about,.steps{grid-template-columns:1fr}.about .mono{max-width:160px;font-size:64px}
+ .stats .wrap{grid-template-columns:1fr 1fr 1fr;gap:10px}.stats span{font-size:13px}
+ .big-rev:nth-child(even){text-align:left;border-right:0;border-left:4px solid var(--p);padding:0 0 0 24px}
+ .m-fab{display:grid;place-items:center;position:fixed;right:18px;bottom:18px;width:64px;height:64px;border-radius:50%;background:var(--p);color:var(--pi);box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:9}
+ .m-fab svg{width:28px;height:28px}
+ .m-strip{display:flex;justify-content:center;align-items:center;gap:8px;position:fixed;left:0;right:0;bottom:0;padding:18px;background:var(--p);color:var(--pi);font-weight:800;text-decoration:none;z-index:9}
+ .m-pill{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:16px;padding:15px 28px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:9}
  .callbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;gap:10px;z-index:9}
- .callbar a{flex:1;justify-content:center}.callbar .alt{background:#fff;color:#111;border-color:#fff}
+ .callbar a{flex:1;justify-content:center}.callbar .alt{background:#fff;color:var(--ink);border-color:var(--ink)}
 }</style></head>
 <body>
 <div class="preview">Website preview made by Anish Boddu for Landscaping NC. Not the official site.</div>
@@ -79,13 +106,16 @@ footer{background:var(--bg);color:var(--fg);opacity:.95;font-size:14px;padding:2
 <h1>Landscaping done right the first time.</h1>
 <div class="grid2 low"><p class="sub">Owner AJ runs every job himself, from leveling and sod to mowing and storm cleanup, across Harrisburg, Concord, Huntersville and Kannapolis. Open Sundays too.</p><div><div class="ctas"><a class="btn" href="tel:+17049995799"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg> 704-999-5799</a><a class="btn alt" href="sms:+17049995799">Text for a quote</a></div><span class="rating"><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9 from 77 Google reviews</span></div></div>
 </div></section>
+<section class="stats"><div class="wrap"><div><b>4.9</b><span>Google rating</span></div><div><b>77</b><span>reviews</span></div><div><b>Harrisburg</b><span>home base</span></div></div></section>
+<section class="block"><div class="wrap about"><h2>Owner-run by AJ</h2><p>AJ comes out to see your yard himself, gives you options and a reasonable price, and follows up after the work to make sure everything is right. Homeowners who had failed attempts with other companies say he&#x27;s the one who finally fixed it.</p></div></section>
 <section class="block" id="services"><div class="wrap"><h2>What AJ&#x27;s team does</h2><ol class="svc-list"><li><span class="num">01</span><div><h3>Leveling &amp; Sod</h3><p>Uneven ground fixed and new sod laid to match.</p></div></li><li><span class="num">02</span><div><h3>Mowing &amp; Edging</h3><p>Ongoing or one-time mowing with clean edges on drives and walks.</p></div></li><li><span class="num">03</span><div><h3>Yard Cleanup</h3><p>Storm debris and overgrowth cleared and hauled.</p></div></li><li><span class="num">04</span><div><h3>Landscape Touch-ups</h3><p>Paths, beds and borders refreshed with matching materials.</p></div></li></ol></div></section>
 <section class="block reviews" id="reviews"><div class="wrap"><h2>After other companies, they called AJ</h2><figure class="pull"><blockquote>&ldquo;AJ and his team always do fantastic work.&rdquo;</blockquote><figcaption>Google review</figcaption></figure><div class="rev-row"><figure class="rev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;After multiple failed attempts with other companies AJ got our yard looking amazing.&rdquo;</blockquote><figcaption>Google review</figcaption></figure><figure class="rev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Communication was easy, service was prompt, and the yard looks great.&rdquo;</blockquote><figcaption>Google review</figcaption></figure></div></div></section>
+<section class="block"><div class="wrap"><h2>How it works</h2><ol class="steps"><li><span class="sn">1</span><h3>AJ visits</h3><p>He looks at the problem and gives you the best options.</p></li><li><span class="sn">2</span><h3>The crew gets to work</h3><p>Leveling, sod, mowing or cleanup, done promptly.</p></li><li><span class="sn">3</span><h3>Follow-up</h3><p>AJ checks back to make sure you&#x27;re happy.</p></li></ol></div></section>
 <section class="block contact" id="contact"><div class="wrap grid2">
-<div><h2>Get a free quote</h2><p style="opacity:.85;max-width:28em">Call or text and tell us a little about the job. We'll get back to you quickly.</p>
+<div><h2>Get a quote</h2><p style="opacity:.85;max-width:28em">Call or text and tell us a little about the job. We'll get back to you quickly.</p>
 <a class="phone" href="tel:+17049995799">704-999-5799</a><div class="ctas"><a class="btn" href="tel:+17049995799"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg> Call now</a><a class="btn alt" href="sms:+17049995799">Send a text</a></div></div>
 <div class="facts"><div><b>Hours</b>Mon to Sat 8 AM  to  8 PM · Sun 12  to  6 PM</div><div><b>Service area</b>Harrisburg, Concord, Huntersville, Kannapolis and nearby</div><div><b>Rating</b><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9 on Google (77 reviews)</div></div>
 </div></section>
 <footer><div class="wrap">&copy; Landscaping NC, Harrisburg, NC</div></footer>
-<div class="callbar"><a class="btn" href="tel:+17049995799"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg> Call</a><a class="btn alt" href="sms:+17049995799">Text</a></div>
+<a class="m-fab" href="tel:+17049995799" aria-label="Call 704-999-5799"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
 </body></html>
