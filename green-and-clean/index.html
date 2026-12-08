@@ -6,10 +6,10 @@
 <style>
 :root{--bg:#f4f8ee;--fg:#1d3b21;--p:#3b8b3e;--pi:#ffffff;--soft:#e5f0da;--ink:#1d3b21;--r:14px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.big-score,.brand{font-family:'Nunito',system-ui,sans-serif;letter-spacing:-.01em}
 .preview{background:#000;color:#ddd;font:12px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 .top{background:var(--bg);color:var(--fg);border-bottom:1px solid rgba(127,127,127,.18)}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:12px}
 .brand{font-weight:700;font-size:20px;text-decoration:none;color:var(--fg)}
@@ -27,6 +27,11 @@ h1,h2,h3,.big-score,.brand{font-family:'Nunito',system-ui,sans-serif;letter-spac
 .hero .sub{font-size:19px;max-width:36em;opacity:.9;margin:18px 0 0}
 .band{padding:84px 0 0}.band h1{font-size:clamp(44px,8vw,92px);text-transform:none}
 .why-strip{margin-top:56px}
+.band-grid{grid-template-columns:1.25fr .75fr;align-items:end}
+.panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:30px;backdrop-filter:blur(4px)}
+.panel blockquote{margin:10px 0 6px;font-size:21px;line-height:1.4}.panel .who{opacity:.7;font-size:14px;margin:0 0 20px}
+.panel dl{margin:0;display:grid;gap:4px}.panel dt{font-size:12px;opacity:.65;text-transform:uppercase;letter-spacing:.08em;margin-top:10px}.panel dd{margin:0;font-weight:600}
+.panel a{color:var(--p);text-decoration:none}
 .why{list-style:none;padding:0;margin:0}
 .band .why{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.2)}
 .band .why li{padding:22px 18px 26px 0;font-weight:600}
@@ -39,20 +44,20 @@ h1,h2,h3,.big-score,.brand{font-family:'Nunito',system-ui,sans-serif;letter-spac
 .card-big blockquote{margin:0 0 18px;font-size:18px;font-style:italic}
 .card-big .why li{padding:8px 0 8px 26px;border-top:1px solid #eee;position:relative}
 .card-big .why li::before{content:"\2713";position:absolute;left:0;color:var(--p);font-weight:800}
-.editorial{padding:88px 0 72px}.editorial h1{font-size:clamp(42px,7vw,84px);max-width:13em}
+.editorial{padding:88px 0 72px}.editorial h1{font-size:clamp(42px,6.4vw,92px);max-width:15em}
 .grid2.low{align-items:end;margin-top:28px}
-section.block{padding:84px 0}
+section.block{padding:76px 0}
 h2{font-size:clamp(30px,4vw,44px);margin:0 0 34px;line-height:1.1}
 .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px;background:rgba(0,0,0,.08);border-radius:var(--r);overflow:hidden}
-.svc{background:#fff;padding:28px}.svc h3{margin:0 0 8px;font-size:20px}.svc p{margin:0;opacity:.75}
+.svc{background:#fff;padding:32px}.svc h3{margin:0 0 10px;font-size:22px}.svc p{margin:0;opacity:.75}
 .svc-list{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
 .svc-list li{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:26px 0;border-bottom:1px solid rgba(0,0,0,.12)}
 .svc-list .num{font-family:'Nunito',serif;font-size:34px;color:var(--p);line-height:1}
-.svc-list h3{margin:0 0 4px;font-size:24px}.svc-list p{margin:0;opacity:.75}
+.svc-list h3{margin:0 0 6px;font-size:26px}.svc-list p{margin:0;opacity:.75}
 .reviews{background:var(--soft)}
 .rev-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
 .rev{margin:0;background:#fff;border-radius:var(--r);padding:26px;border:1px solid rgba(0,0,0,.06)}
-.rev blockquote{margin:10px 0 14px;font-size:18px;line-height:1.45}.rev figcaption{font-size:14px;opacity:.65}
+.rev blockquote{margin:10px 0 14px;font-size:20px;line-height:1.45}.rev figcaption{font-size:14px;opacity:.65}
 .pull{margin:0 0 34px}.pull blockquote{margin:0;font-family:'Nunito',serif;font-size:clamp(28px,4vw,46px);line-height:1.15}
 .pull figcaption{margin-top:14px;opacity:.65}
 .contact{background:var(--bg);color:var(--fg);background-image:repeating-linear-gradient(100deg, rgba(255,255,255,.05) 0 60px, rgba(0,0,0,.05) 60px 120px)}
@@ -65,7 +70,7 @@ footer{background:var(--bg);color:var(--fg);opacity:.95;font-size:14px;padding:2
 .svc-check{display:grid;grid-template-columns:1fr 1fr;gap:6px 40px}
 .chk{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid rgba(0,0,0,.1)}
 .tick{flex:none;width:30px;height:30px;border-radius:50%;background:var(--p);color:var(--pi);display:grid;place-items:center;font-weight:800}
-.chk h3{margin:0 0 4px;font-size:19px}.chk p{margin:0;opacity:.75}
+.chk h3{margin:0 0 6px;font-size:21px}.chk p{margin:0;opacity:.75}
 .rev-stack{display:grid;gap:34px;max-width:860px}
 .big-rev{margin:0;padding-left:24px;border-left:4px solid var(--p)}
 .big-rev:nth-child(even){margin-left:auto;text-align:right;border-left:0;border-right:4px solid var(--p);padding:0 24px 0 0}
@@ -74,20 +79,20 @@ footer{background:var(--bg);color:var(--fg);opacity:.95;font-size:14px;padding:2
 .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
 .steps li{position:relative;padding-top:8px}
 .sn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--p);color:var(--pi);font-family:'Nunito',sans-serif;font-weight:800;font-size:20px;margin-bottom:14px}
-.steps h3{margin:0 0 6px;font-size:21px}.steps p{margin:0;opacity:.75}
+.steps h3{margin:0 0 8px;font-size:23px}.steps p{margin:0;opacity:.75;font-size:17px}
 .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start;border-top:4px solid var(--p);padding-top:34px}.about h2{margin:0}
 .about .mono{aspect-ratio:1;max-width:300px;border-radius:24px;background:var(--bg);color:var(--p);display:grid;place-items:center;font-family:'Nunito',serif;font-size:120px;font-weight:800;background-image:repeating-linear-gradient(100deg, rgba(255,255,255,.05) 0 60px, rgba(0,0,0,.05) 60px 120px)}
-.about p{font-size:19px;line-height:1.7;opacity:.85;margin:0}
+.about p{font-size:21px;line-height:1.7;opacity:.85;margin:0}
 .stats{background:var(--soft)}.stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
 .stats b{display:block;font-family:'Nunito',sans-serif;font-size:clamp(34px,5vw,52px);color:var(--p);line-height:1.1}
 .stats span{opacity:.75}
 section.stats{padding:44px 0}
 @media (max-width:820px){
- .grid2{grid-template-columns:1fr;gap:30px}.top nav a:not(.call){display:none}
+ .grid2,.band-grid{grid-template-columns:1fr;gap:30px}.svc-grid{grid-template-columns:1fr!important}.top nav a:not(.call){display:none}
  .band .why{grid-template-columns:1fr}.band .why li{padding:14px 0}
  .svc-list li{grid-template-columns:56px 1fr}
  section.block{padding:60px 0}.band{padding-top:56px}.split,.editorial{padding:52px 0}
- .svc-check,.about,.steps{grid-template-columns:1fr}.about .mono{max-width:160px;font-size:64px}
+ .svc-check,.about,.steps{grid-template-columns:1fr!important}.about .mono{max-width:160px;font-size:64px}
  .stats .wrap{grid-template-columns:1fr 1fr 1fr;gap:10px}.stats span{font-size:13px}
  .big-rev:nth-child(even){text-align:left;border-right:0;border-left:4px solid var(--p);padding:0 0 0 24px}
  .m-fab{display:grid;place-items:center;position:fixed;right:18px;bottom:18px;width:64px;height:64px;border-radius:50%;background:var(--p);color:var(--pi);box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:9}
@@ -106,7 +111,7 @@ section.stats{padding:44px 0}
 <aside class="card-big"><div class="big-score">5.0</div><div class="st lg">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
 <p class="muted">11 reviews on Google</p><blockquote>&ldquo;Very professional and thorough service.&rdquo;</blockquote><ul class="why"><li>Same-day service when you need it</li><li>Open 7 days, 8 AM to 10 PM</li><li>Your yard treated like our own</li></ul></aside>
 </div></section>
-<section class="block" id="services"><div class="wrap"><h2>How we help</h2><div class="svc-grid"><article class="svc"><h3>Lawn Mowing</h3><p>Neat, thorough cuts that leave your yard looking cared for.</p></article><article class="svc"><h3>Bush &amp; Hedge Trimming</h3><p>Shrubs shaped and tidied, often the same day you call.</p></article><article class="svc"><h3>Yard Service</h3><p>General upkeep to keep your property clean and green.</p></article></div></div></section>
+<section class="block" id="services"><div class="wrap"><h2>How we help</h2><div class="svc-grid" style="grid-template-columns:repeat(3,1fr)"><article class="svc"><h3>Lawn Mowing</h3><p>Neat, thorough cuts that leave your yard looking cared for.</p></article><article class="svc"><h3>Bush &amp; Hedge Trimming</h3><p>Shrubs shaped and tidied, often the same day you call.</p></article><article class="svc"><h3>Yard Service</h3><p>General upkeep to keep your property clean and green.</p></article></div></div></section>
 <section class="stats"><div class="wrap"><div><b>5.0</b><span>Google rating</span></div><div><b>11</b><span>reviews</span></div><div><b>Mint Hill</b><span>home base</span></div></div></section>
 <section class="block reviews" id="reviews"><div class="wrap"><h2>Five stars from Mint Hill</h2><div class="rev-row"><figure class="rev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Very professional and thorough service.&rdquo;</blockquote><figcaption>Google review</figcaption></figure><figure class="rev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;They were able to trim the bushes and the grass the day I called.&rdquo;</blockquote><figcaption>Google review</figcaption></figure><figure class="rev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;It took care of my yard like his own yard.&rdquo;</blockquote><figcaption>Google review</figcaption></figure></div></div></section>
 <section class="block"><div class="wrap"><h2>How it works</h2><ol class="steps"><li><span class="sn">1</span><h3>Call or text</h3><p>Reach us any day of the week, 8 AM to 10 PM.</p></li><li><span class="sn">2</span><h3>Same-day when possible</h3><p>Customers often get their grass and bushes done the day they call.</p></li><li><span class="sn">3</span><h3>Thorough work</h3><p>We take care of your yard like it&#x27;s our own.</p></li></ol></div></section>

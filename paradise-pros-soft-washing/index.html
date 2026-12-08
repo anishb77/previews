@@ -6,10 +6,10 @@
 <style>
 :root{--bg:#effaf8;--fg:#0e4a4a;--p:#ff7a59;--pi:#ffffff;--soft:#dff3ef;--ink:#0e3b3b;--r:14px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:'Poppins',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:'Poppins',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.big-score,.brand{font-family:'Poppins',system-ui,sans-serif;letter-spacing:-.01em}
 .preview{background:#000;color:#ddd;font:12px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 .top{background:var(--bg);color:var(--fg);border-bottom:1px solid rgba(127,127,127,.18)}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:12px}
 .brand{font-weight:700;font-size:20px;text-decoration:none;color:var(--fg)}
@@ -27,6 +27,11 @@ h1,h2,h3,.big-score,.brand{font-family:'Poppins',system-ui,sans-serif;letter-spa
 .hero .sub{font-size:19px;max-width:36em;opacity:.9;margin:18px 0 0}
 .band{padding:84px 0 0}.band h1{font-size:clamp(44px,8vw,92px);text-transform:none}
 .why-strip{margin-top:56px}
+.band-grid{grid-template-columns:1.25fr .75fr;align-items:end}
+.panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:30px;backdrop-filter:blur(4px)}
+.panel blockquote{margin:10px 0 6px;font-size:21px;line-height:1.4}.panel .who{opacity:.7;font-size:14px;margin:0 0 20px}
+.panel dl{margin:0;display:grid;gap:4px}.panel dt{font-size:12px;opacity:.65;text-transform:uppercase;letter-spacing:.08em;margin-top:10px}.panel dd{margin:0;font-weight:600}
+.panel a{color:var(--p);text-decoration:none}
 .why{list-style:none;padding:0;margin:0}
 .band .why{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.2)}
 .band .why li{padding:22px 18px 26px 0;font-weight:600}
@@ -39,20 +44,20 @@ h1,h2,h3,.big-score,.brand{font-family:'Poppins',system-ui,sans-serif;letter-spa
 .card-big blockquote{margin:0 0 18px;font-size:18px;font-style:italic}
 .card-big .why li{padding:8px 0 8px 26px;border-top:1px solid #eee;position:relative}
 .card-big .why li::before{content:"\2713";position:absolute;left:0;color:var(--p);font-weight:800}
-.editorial{padding:88px 0 72px}.editorial h1{font-size:clamp(42px,7vw,84px);max-width:13em}
+.editorial{padding:88px 0 72px}.editorial h1{font-size:clamp(42px,6.4vw,92px);max-width:15em}
 .grid2.low{align-items:end;margin-top:28px}
-section.block{padding:84px 0}
+section.block{padding:76px 0}
 h2{font-size:clamp(30px,4vw,44px);margin:0 0 34px;line-height:1.1}
 .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px;background:rgba(0,0,0,.08);border-radius:var(--r);overflow:hidden}
-.svc{background:#fff;padding:28px}.svc h3{margin:0 0 8px;font-size:20px}.svc p{margin:0;opacity:.75}
+.svc{background:#fff;padding:32px}.svc h3{margin:0 0 10px;font-size:22px}.svc p{margin:0;opacity:.75}
 .svc-list{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
 .svc-list li{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:26px 0;border-bottom:1px solid rgba(0,0,0,.12)}
 .svc-list .num{font-family:'Poppins',serif;font-size:34px;color:var(--p);line-height:1}
-.svc-list h3{margin:0 0 4px;font-size:24px}.svc-list p{margin:0;opacity:.75}
+.svc-list h3{margin:0 0 6px;font-size:26px}.svc-list p{margin:0;opacity:.75}
 .reviews{background:var(--soft)}
 .rev-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
 .rev{margin:0;background:#fff;border-radius:var(--r);padding:26px;border:1px solid rgba(0,0,0,.06)}
-.rev blockquote{margin:10px 0 14px;font-size:18px;line-height:1.45}.rev figcaption{font-size:14px;opacity:.65}
+.rev blockquote{margin:10px 0 14px;font-size:20px;line-height:1.45}.rev figcaption{font-size:14px;opacity:.65}
 .pull{margin:0 0 34px}.pull blockquote{margin:0;font-family:'Poppins',serif;font-size:clamp(28px,4vw,46px);line-height:1.15}
 .pull figcaption{margin-top:14px;opacity:.65}
 .contact{background:var(--bg);color:var(--fg);background-image:radial-gradient(circle at 85% 20%, rgba(255,255,255,.10) 0 2px, transparent 3px) 0 0/28px 28px}
@@ -65,7 +70,7 @@ footer{background:var(--bg);color:var(--fg);opacity:.95;font-size:14px;padding:2
 .svc-check{display:grid;grid-template-columns:1fr 1fr;gap:6px 40px}
 .chk{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid rgba(0,0,0,.1)}
 .tick{flex:none;width:30px;height:30px;border-radius:50%;background:var(--p);color:var(--pi);display:grid;place-items:center;font-weight:800}
-.chk h3{margin:0 0 4px;font-size:19px}.chk p{margin:0;opacity:.75}
+.chk h3{margin:0 0 6px;font-size:21px}.chk p{margin:0;opacity:.75}
 .rev-stack{display:grid;gap:34px;max-width:860px}
 .big-rev{margin:0;padding-left:24px;border-left:4px solid var(--p)}
 .big-rev:nth-child(even){margin-left:auto;text-align:right;border-left:0;border-right:4px solid var(--p);padding:0 24px 0 0}
@@ -74,20 +79,20 @@ footer{background:var(--bg);color:var(--fg);opacity:.95;font-size:14px;padding:2
 .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
 .steps li{position:relative;padding-top:8px}
 .sn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--p);color:var(--pi);font-family:'Poppins',sans-serif;font-weight:800;font-size:20px;margin-bottom:14px}
-.steps h3{margin:0 0 6px;font-size:21px}.steps p{margin:0;opacity:.75}
+.steps h3{margin:0 0 8px;font-size:23px}.steps p{margin:0;opacity:.75;font-size:17px}
 .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start;border-top:4px solid var(--p);padding-top:34px}.about h2{margin:0}
 .about .mono{aspect-ratio:1;max-width:300px;border-radius:24px;background:var(--bg);color:var(--p);display:grid;place-items:center;font-family:'Poppins',serif;font-size:120px;font-weight:800;background-image:radial-gradient(circle at 85% 20%, rgba(255,255,255,.10) 0 2px, transparent 3px) 0 0/28px 28px}
-.about p{font-size:19px;line-height:1.7;opacity:.85;margin:0}
+.about p{font-size:21px;line-height:1.7;opacity:.85;margin:0}
 .stats{background:var(--soft)}.stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
 .stats b{display:block;font-family:'Poppins',sans-serif;font-size:clamp(34px,5vw,52px);color:var(--p);line-height:1.1}
 .stats span{opacity:.75}
 section.stats{padding:44px 0}
 @media (max-width:820px){
- .grid2{grid-template-columns:1fr;gap:30px}.top nav a:not(.call){display:none}
+ .grid2,.band-grid{grid-template-columns:1fr;gap:30px}.svc-grid{grid-template-columns:1fr!important}.top nav a:not(.call){display:none}
  .band .why{grid-template-columns:1fr}.band .why li{padding:14px 0}
  .svc-list li{grid-template-columns:56px 1fr}
  section.block{padding:60px 0}.band{padding-top:56px}.split,.editorial{padding:52px 0}
- .svc-check,.about,.steps{grid-template-columns:1fr}.about .mono{max-width:160px;font-size:64px}
+ .svc-check,.about,.steps{grid-template-columns:1fr!important}.about .mono{max-width:160px;font-size:64px}
  .stats .wrap{grid-template-columns:1fr 1fr 1fr;gap:10px}.stats span{font-size:13px}
  .big-rev:nth-child(even){text-align:left;border-right:0;border-left:4px solid var(--p);padding:0 0 0 24px}
  .m-fab{display:grid;place-items:center;position:fixed;right:18px;bottom:18px;width:64px;height:64px;border-radius:50%;background:var(--p);color:var(--pi);box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:9}
@@ -106,7 +111,7 @@ section.stats{padding:44px 0}
 <aside class="card-big"><div class="big-score">4.9</div><div class="st lg">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
 <p class="muted">77 reviews on Google</p><blockquote>&ldquo;The house looks brighter and feels well maintained again.&rdquo;</blockquote><ul class="why"><li>Low pressure, so nothing gets damaged</li><li>Fences and pavers sealed to last years longer</li><li>Honest quotes and honest work</li></ul></aside>
 </div></section>
-<section class="block" id="services"><div class="wrap"><h2>What we restore</h2><div class="svc-grid"><article class="svc"><h3>House Soft Washing</h3><p>Green humidity buildup removed safely from siding.</p></article><article class="svc"><h3>Driveways &amp; Sidewalks</h3><p>Concrete, walkways and brick mailboxes cleaned.</p></article><article class="svc"><h3>Fences &amp; Decks</h3><p>Wood cleaned, then sealed or stained to look new.</p></article><article class="svc"><h3>Pavers &amp; Gutters</h3><p>Pavers cleaned, re-sanded and sealed; gutters cleared.</p></article></div></div></section>
+<section class="block" id="services"><div class="wrap"><h2>What we restore</h2><div class="svc-grid" style="grid-template-columns:repeat(4,1fr)"><article class="svc"><h3>House Soft Washing</h3><p>Green humidity buildup removed safely from siding.</p></article><article class="svc"><h3>Driveways &amp; Sidewalks</h3><p>Concrete, walkways and brick mailboxes cleaned.</p></article><article class="svc"><h3>Fences &amp; Decks</h3><p>Wood cleaned, then sealed or stained to look new.</p></article><article class="svc"><h3>Pavers &amp; Gutters</h3><p>Pavers cleaned, re-sanded and sealed; gutters cleared.</p></article></div></div></section>
 <section class="block"><div class="wrap"><h2>How it works</h2><ol class="steps"><li><span class="sn">1</span><h3>Talk about the job</h3><p>We discuss what needs cleaning and give you a reasonable quote.</p></li><li><span class="sn">2</span><h3>Gentle cleaning</h3><p>Low pressure and safe solutions protect your siding and landscaping.</p></li><li><span class="sn">3</span><h3>Protect it</h3><p>Fences and pavers can be sealed or stained to last for years.</p></li></ol></div></section>
 <section class="stats"><div class="wrap"><div><b>4.9</b><span>Google rating</span></div><div><b>77</b><span>reviews</span></div><div><b>Matthews</b><span>home base</span></div></div></section>
 <section class="block reviews" id="reviews"><div class="wrap"><h2>Before and after, in our customers&#x27; words</h2><div class="rev-stack"><figure class="big-rev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;The house looks brighter and feels well maintained again.&rdquo;</blockquote><figcaption>Google review</figcaption></figure><figure class="big-rev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;They made our wooden fence come back to life.&rdquo;</blockquote><figcaption>Google review</figcaption></figure><figure class="big-rev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;They are completely honest about their work.&rdquo;</blockquote><figcaption>Google review</figcaption></figure></div></div></section>
